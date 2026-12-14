@@ -1,22 +1,27 @@
-# Plataforma para Análise Preditiva com Simulação de IoT
-Este projeto consiste no desenvolvimento de uma plataforma de análise preditiva utilizando um dispositivo IoT simulado para geração de dados dinâmicos. A solução integra tecnologias modernas para armazenamento, processamento e visualização de dados, permitindo análises em tempo real e previsões futuras com base em padrões históricos.
+# Plataforma de Análise Preditiva com IoT simulado
 
-## Tecnologias Utilizadas
-* **AWS IoT**: Simulação de um dispositivo IoT para envio contínuo de dados fictícios.
-* **Laços de repetição randômicos**: Geram variações nos dados para simular um ambiente realista.
-* **DuckDB**: Banco de dados embutido e altamente eficiente para armazenar e consultar grandes volumes de dados.
-* **Streamlit**: Framework para criação de dashboards interativos e intuitivos para visualização dos dados.
-* **Prophet**: Biblioteca de aprendizado de máquina desenvolvida pelo Facebook para a realização de previsões temporais.
+Plataforma de monitoramento que simula um dispositivo IoT gerando medições de **corrente elétrica, temperatura e umidade**, grava os dados no **DuckDB**, mostra tudo num dashboard em **Streamlit** e usa o **Prophet** para prever os próximos valores e apontar a necessidade de manutenção preventiva.
 
-## Funcionalidades
-* ✔ Geração de Dados IoT Simulados: Um dispositivo fictício envia medições simuladas para um fluxo contínuo de dados.
-* ✔ Armazenamento em DuckDB: Os dados são estruturados e armazenados para acesso rápido e eficiente.
-* ✔ Visualização Interativa: Dashboards no Streamlit permitem acompanhar os dados históricos e tendências em tempo real.
-* ✔ Análise Preditiva: O Prophet é utilizado para prever padrões futuros com base no histórico coletado.
-* ✔ Ajustes Personalizados: O usuário pode modificar parâmetros de previsão e visualizar cenários diferentes.
+> 🇺🇸 **English:** Predictive maintenance demo: a simulated IoT device (Azure IoT Hub SDK) generates current, temperature and humidity readings stored in DuckDB, shown in a Streamlit dashboard, with Prophet forecasts and preventive-maintenance alerts.
 
-## Aplicações
-* 🔹 Monitoramento de sensores industriais
-* 🔹 Análise de tendências em séries temporais
-* 🔹 Otimização de processos e manutenção preditiva
-* 🔹 Simulação de dispositivos IoT para testes e validação de modelos
+## Como funciona
+
+1. **Simulação** (`iot.py`): gera leituras aleatórias de corrente, temperatura e umidade, monta mensagens de telemetria com o SDK do Azure IoT Hub e grava as leituras no DuckDB.
+2. **Manutenção preventiva**: compara as últimas leituras com faixas de referência e registra na tabela `manutencaoPreventiva` quando um parâmetro sai da faixa (alto ou baixo).
+3. **Dashboard** (`plataforma.py`): na barra lateral você escolhe entre parâmetros de corrente, de temperatura e manutenções preventivas; os gráficos usam Plotly. A cada 5 segundos o app gera novas leituras e recarrega a página.
+4. **Previsão**: o Prophet treina com o histórico recente e mostra a previsão de temperatura e umidade.
+
+## Stack
+
+Python · Streamlit · DuckDB · Prophet · Plotly · pandas · Azure IoT Device SDK
+
+## Como rodar
+
+```bash
+pip install streamlit duckdb prophet plotly pandas azure-iot-device
+streamlit run plataforma.py
+```
+
+O banco `plataforma.duckdb` já vem no repositório com dados de exemplo.
+
+Projeto acadêmico, feito para praticar ingestão de dados, séries temporais e dashboards.
